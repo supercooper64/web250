@@ -41,4 +41,7 @@ The observation and photograph may have different licenses. The application must
 
 Using a separate API service keeps external API logic separate from page display and database code. This improves organization, maintainability, and testing.
 
-The cache stores 
+The cache stores photo metadata locally so the application does not need to contact the API every time a bird page is viewed. This improves performance and reduces unnecessary requests.
+
+api indicates photo information was retrieved directly from the iNaturalist API.
+cache indicates photo information was loaded from the local cache instead of making a new API request.
