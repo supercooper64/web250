@@ -221,7 +221,7 @@ Choose the lookup_id value used in generated SELECT examples.
         <span id="copy-status" role="status" aria-live="polite"></span>
     </div>
     <p><small>Paste the snippet inside an existing PHP block. Replace its example values before using it. SELECT may return false when no matching record exists.</small></p>
-    <p>Make it yours: give your tool a name, make one repetitive task easier, and, if you like, add your own CSS.</p>
+    <p>Use this tool to quickly generate PHP PDO INSERT and SELECT snippets for bird database projects.</p>
 </main>
 <script>
 const output = document.getElementById('generated-code');
