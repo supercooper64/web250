@@ -24,6 +24,10 @@ try {
     <title>WEB 250 asgn12 - WNC Birds</title>
 </head>
 <body>
+    <?php if (function_exists('current_member')): ?>
+        <?php require __DIR__ . '/nav.php'; ?>
+    <?php endif; ?>
+
     <h1>WEB 250 asgn12 - WNC Birds</h1>
 
     <p><a href="birds.php">Bird Directory</a></p>
