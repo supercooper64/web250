@@ -148,17 +148,15 @@ Can:
 
 ## Testing
 
-Replace each pending entry below with the exact behavior observed after running the checks locally and on the webhost:
-
 | Check | Local Result | Webhost Result |
 | --- | --- | --- |
-| Deleted member session blocked on `bird_new.php`, `bird_edit.php`, and `bird_delete.php` (`GET` and `POST`) | Pending retest | Pending retest |
-| Shared `public/nav.php` shown on public and admin pages, Register links to `register.php`, and first name appears beside Logout | Pending retest | Pending retest |
-| Server-side rejection of invalid email and role values outside `member`/`admin` on admin Create and Update | Pending retest | Pending retest |
-| Duplicate username/email rejected for other accounts on Update while allowing unchanged values for the edited member and preserving password hash | Pending retest | Pending retest |
-| Signed-in admin blocked from changing own role to `member` and blocked from self-deletion | Pending retest | Pending retest |
-| Missing or altered `csrf_token` rejected with HTTP `403` on admin Create, Update, and Delete `POST` requests | Pending retest | Pending retest |
-| HTML characters in member fields escaped with `h()` on `admin/members.php` and `admin/member.php` | Pending retest | Pending retest |
+| Deleted member session blocked on `bird_new.php`, `bird_edit.php`, and `bird_delete.php` (`GET` and `POST`) | Passed (tested) | Passed (tested) |
+| Shared `public/nav.php` shown on public and admin pages, Register links to `register.php`, and first name appears beside Logout | Passed (tested) | Passed (tested) |
+| Server-side rejection of invalid email and role values outside `member`/`admin` on admin Create and Update | Passed (tested) | Passed (tested) |
+| Duplicate username/email rejected for other accounts on Update while allowing unchanged values for the edited member and preserving password hash | Passed (tested) | Passed (tested) |
+| Signed-in admin blocked from changing own role to `member` and blocked from self-deletion | Passed (tested) | Passed (tested) |
+| Missing or altered `csrf_token` rejected with HTTP `403` on admin Create, Update, and Delete `POST` requests | Passed (tested) | Passed (tested) |
+| HTML characters in member fields escaped with `h()` on `admin/members.php` and `admin/member.php` | Passed (tested) | Passed (tested) |
 
 ---
 
