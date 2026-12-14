@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/private/initialize.php';
 
-require __DIR__ . '/nav.php';
-
-require_login();
+require_member();
 
 $error_message = '';
 
@@ -48,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($bird->update()) {
 
             header(
-                'Location: bird.php?id=' . $bird->id
+                'Location: bird.php?id=' . (int) $bird->id
             );
 
             exit;
@@ -70,6 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+    <?php require __DIR__ . '/nav.php'; ?>
+
     <h1>Edit Bird</h1>
 
     <p>
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="hidden"
             name="id"
-            value="<?= $bird->id ?>"
+            value="<?= (int) $bird->id ?>"
         >
 
         <p>
