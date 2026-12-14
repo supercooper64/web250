@@ -1,3 +1,4 @@
+php
 <?php
 
 declare(strict_types=1);
@@ -33,6 +34,8 @@ if ($id === null || $id === false) {
     <title>Bird Details</title>
 </head>
 <body>
+    <?php require __DIR__ . '/nav.php'; ?>
+
     <p><a href="birds.php">Back to bird directory</a></p>
 
     <?php if ($bird === null): ?>
