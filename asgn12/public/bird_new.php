@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/private/initialize.php';
 
-require __DIR__ . '/nav.php';
+require_member();
 
-require_login();
+require __DIR__ . '/nav.php';
 
 $bird = new Bird();
 $error_message = '';
