@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once('../private/initialize.php');
+require_once dirname(__DIR__) . '/private/initialize.php';
 
 $errors = [];
 
@@ -79,12 +79,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+<?php require __DIR__ . '/nav.php'; ?>
+
 <h1>Member Registration</h1>
 
 <?php if (!empty($errors)) { ?>
     <ul>
         <?php foreach ($errors as $error) { ?>
-            <li><?= htmlspecialchars($error) ?></li>
+            <li><?= h($error) ?></li>
         <?php } ?>
     </ul>
 <?php } ?>
