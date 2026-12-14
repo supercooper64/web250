@@ -60,7 +60,7 @@ $nav_is_admin =
 
         |
 
-        <a href="<?php print $prefix; ?>signup.php">
+        <a href="<?php print $prefix; ?>register.php">
             Register
         </a>
 
