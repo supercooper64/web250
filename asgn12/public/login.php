@@ -37,10 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+<?php require __DIR__ . '/nav.php'; ?>
+
 <h1>Login</h1>
 
 <?php if ($error !== '') { ?>
-    <p><?= htmlspecialchars($error) ?></p>
+    <p><?= h($error) ?></p>
 <?php } ?>
 
 <form action="login.php" method="post">
