@@ -1,14 +1,13 @@
+php
 <?php
 
 declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
-
-require __DIR__ . '/../nav.php';
 
 $id = filter_input(
     INPUT_GET,
@@ -38,6 +37,8 @@ if ($member === null) {
 </head>
 <body>
 
+<?php require __DIR__ . '/../nav.php'; ?>
+
 <h1>Member Details</h1>
 
 <p>
@@ -46,32 +47,32 @@ if ($member === null) {
 
 <p>
     <strong>ID:</strong>
-    <?php print $member->id; ?>
+    <?php print (int) $member->id; ?>
 </p>
 
 <p>
     <strong>First Name:</strong>
-    <?php print $member->first_name; ?>
+    <?php print h($member->first_name); ?>
 </p>
 
 <p>
     <strong>Last Name:</strong>
-    <?php print $member->last_name; ?>
+    <?php print h($member->last_name); ?>
 </p>
 
 <p>
     <strong>Email:</strong>
-    <?php print $member->email; ?>
+    <?php print h($member->email); ?>
 </p>
 
 <p>
     <strong>Username:</strong>
-    <?php print $member->username; ?>
+    <?php print h($member->username); ?>
 </p>
 
 <p>
     <strong>Role:</strong>
-    <?php print $member->role; ?>
+    <?php print h($member->role); ?>
 </p>
 
 </body>
