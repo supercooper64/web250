@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
-
-require __DIR__ . '/../nav.php';
 
 $id = filter_input(
     INPUT_GET,
@@ -35,12 +33,14 @@ $current_member = current_member();
 
 if (
     $current_member !== null
-    && $current_member->id === $member->id
+    && (int) $current_member->id === (int) $member->id
 ) {
     exit('You cannot delete your own account.');
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    require_valid_csrf();
 
     if ($member->delete()) {
 
@@ -61,6 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+<?php require __DIR__ . '/../nav.php'; ?>
+
 <h1>Delete Member</h1>
 
 <p>
@@ -77,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <li>
         ID:
-        <?php print $member->id; ?>
+        <?php print (int) $member->id; ?>
     </li>
 
     <li>
@@ -109,6 +111,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </ul>
 
 <form method="post">
+
+    <?php print csrf_field(); ?>
 
     <button type="submit">
         Delete Member
