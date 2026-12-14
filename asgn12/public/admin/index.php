@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
-
-require __DIR__ . '/../nav.php';
 
 ?>
 
@@ -19,6 +17,8 @@ require __DIR__ . '/../nav.php';
     <title>Admin</title>
 </head>
 <body>
+
+<?php require __DIR__ . '/../nav.php'; ?>
 
 <h1>Administration</h1>
 
