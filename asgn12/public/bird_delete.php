@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/private/initialize.php';
 
-require __DIR__ . '/nav.php';
-
-require_login();
+require_member();
 
 $error_message = '';
 
@@ -48,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Delete Bird</title>
 </head>
 <body>
+
+    <?php require __DIR__ . '/nav.php'; ?>
 
     <h1>Delete Bird</h1>
 
