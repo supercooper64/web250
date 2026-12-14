@@ -6,8 +6,6 @@ require_once dirname(__DIR__) . '/private/initialize.php';
 
 require_member();
 
-require __DIR__ . '/nav.php';
-
 $bird = new Bird();
 $error_message = '';
 
@@ -50,6 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Create Bird</title>
 </head>
 <body>
+    <?php require __DIR__ . '/nav.php'; ?>
+
     <h1>Create Bird</h1>
 
     <p><a href="birds.php">Back to bird directory</a></p>
