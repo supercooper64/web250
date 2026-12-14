@@ -4,22 +4,27 @@ declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
 
-require __DIR__ . '/../nav.php';
-
 $error = '';
+$first_name = '';
+$last_name = '';
+$email = '';
+$username = '';
+$role = 'member';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $first_name = trim($_POST['first_name'] ?? '');
-    $last_name = trim($_POST['last_name'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $role = $_POST['role'] ?? 'member';
+    require_valid_csrf();
+
+    $first_name = trim((string) ($_POST['first_name'] ?? ''));
+    $last_name = trim((string) ($_POST['last_name'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $password = (string) ($_POST['password'] ?? '');
+    $role = trim((string) ($_POST['role'] ?? ''));
 
     if (
         $first_name === ''
@@ -29,6 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         || $password === ''
     ) {
         $error = 'All fields are required.';
+    } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $error = 'Please enter a valid email address.';
+    } elseif (!in_array($role, ['member', 'admin'], true)) {
+        $error = 'Role must be member or admin.';
     } elseif (strlen($password) < 8) {
         $error = 'Password must be at least 8 characters.';
     } elseif (Member::find_by_username($username) !== null) {
@@ -70,6 +79,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+<?php require __DIR__ . '/../nav.php'; ?>
+
 <h1>Create Member</h1>
 
 <p>
@@ -81,18 +92,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if ($error !== '') { ?>
 
     <p>
-        <?php print $error; ?>
+        <?php print h($error); ?>
     </p>
 
 <?php } ?>
 
 <form method="post">
 
+    <?php print csrf_field(); ?>
+
     <p>
         First Name<br>
         <input
             type="text"
             name="first_name"
+            value="<?php print h($first_name); ?>"
             required
         >
     </p>
@@ -102,6 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="text"
             name="last_name"
+            value="<?php print h($last_name); ?>"
             required
         >
     </p>
@@ -111,6 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="email"
             name="email"
+            value="<?php print h($email); ?>"
             required
         >
     </p>
@@ -120,6 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="text"
             name="username"
+            value="<?php print h($username); ?>"
             required
         >
     </p>
@@ -138,11 +155,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <select name="role">
 
-            <option value="member">
+            <option
+                value="member"
+                <?php if ($role === 'member') { print 'selected'; } ?>
+            >
                 member
             </option>
 
-            <option value="admin">
+            <option
+                value="admin"
+                <?php if ($role === 'admin') { print 'selected'; } ?>
+            >
                 admin
             </option>
 
