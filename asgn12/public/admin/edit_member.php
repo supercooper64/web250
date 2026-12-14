@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
-
-require __DIR__ . '/../nav.php';
 
 $id = filter_input(
     INPUT_GET,
@@ -32,28 +30,51 @@ $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $member->first_name =
-        trim($_POST['first_name'] ?? '');
+    require_valid_csrf();
 
-    $member->last_name =
-        trim($_POST['last_name'] ?? '');
+    $first_name = trim((string) ($_POST['first_name'] ?? ''));
+    $last_name = trim((string) ($_POST['last_name'] ?? ''));
+    $email = trim((string) ($_POST['email'] ?? ''));
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $role = trim((string) ($_POST['role'] ?? ''));
 
-    $member->email =
-        trim($_POST['email'] ?? '');
+    $member->first_name = $first_name;
+    $member->last_name = $last_name;
+    $member->email = $email;
+    $member->username = $username;
+    $member->role = $role;
 
-    $member->username =
-        trim($_POST['username'] ?? '');
-
-    $member->role =
-        $_POST['role'] ?? 'member';
+    $acting_admin = current_member();
+    $existing_by_username = Member::find_by_username($username);
+    $existing_by_email = Member::find_by_email($email);
 
     if (
-        $member->first_name === ''
-        || $member->last_name === ''
-        || $member->email === ''
-        || $member->username === ''
+        $first_name === ''
+        || $last_name === ''
+        || $email === ''
+        || $username === ''
     ) {
         $error = 'All fields are required.';
+    } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $error = 'Please enter a valid email address.';
+    } elseif (!in_array($role, ['member', 'admin'], true)) {
+        $error = 'Role must be member or admin.';
+    } elseif (
+        $acting_admin !== null
+        && (int) $acting_admin->id === (int) $member->id
+        && $role !== 'admin'
+    ) {
+        $error = 'You cannot change your own role to member.';
+    } elseif (
+        $existing_by_username !== null
+        && (int) $existing_by_username->id !== (int) $member->id
+    ) {
+        $error = 'Username already exists.';
+    } elseif (
+        $existing_by_email !== null
+        && (int) $existing_by_email->id !== (int) $member->id
+    ) {
+        $error = 'Email already exists.';
     } elseif ($member->update()) {
 
         header('Location: members.php');
@@ -73,6 +94,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 
+<?php require __DIR__ . '/../nav.php'; ?>
+
 <h1>Edit Member</h1>
 
 <p>
@@ -84,19 +107,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if ($error !== '') { ?>
 
     <p>
-        <?php print $error; ?>
+        <?php print h($error); ?>
     </p>
 
 <?php } ?>
 
 <form method="post">
 
+    <?php print csrf_field(); ?>
+
     <p>
         First Name<br>
         <input
             type="text"
             name="first_name"
-            value="<?php print htmlspecialchars($member->first_name); ?>"
+            value="<?php print h($member->first_name); ?>"
             required
         >
     </p>
@@ -106,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="text"
             name="last_name"
-            value="<?php print htmlspecialchars($member->last_name); ?>"
+            value="<?php print h($member->last_name); ?>"
             required
         >
     </p>
@@ -116,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="email"
             name="email"
-            value="<?php print htmlspecialchars($member->email); ?>"
+            value="<?php print h($member->email); ?>"
             required
         >
     </p>
@@ -126,7 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="text"
             name="username"
-            value="<?php print htmlspecialchars($member->username); ?>"
+            value="<?php print h($member->username); ?>"
             required
         >
     </p>
