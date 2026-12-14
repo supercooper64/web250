@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 require_once '../../private/initialize.php';
 
-require_admin(); 
+require_admin();
 
 $admin_nav = true;
-
-require __DIR__ . '/../nav.php';
 
 $members = Member::find_all();
 
@@ -21,6 +19,8 @@ $members = Member::find_all();
     <title>Members</title>
 </head>
 <body>
+
+<?php require __DIR__ . '/../nav.php'; ?>
 
 <h1>Members</h1>
 
@@ -47,36 +47,36 @@ $members = Member::find_all();
 
         <tr>
 
-            <td><?php print $member->id; ?></td>
+            <td><?php print (int) $member->id; ?></td>
 
             <td>
                 <?php
-                print $member->first_name .
+                print h($member->first_name) .
                     ' ' .
-                    $member->last_name;
+                    h($member->last_name);
                 ?>
             </td>
 
-            <td><?php print $member->username; ?></td>
+            <td><?php print h($member->username); ?></td>
 
-            <td><?php print $member->email; ?></td>
+            <td><?php print h($member->email); ?></td>
 
-            <td><?php print $member->role; ?></td>
+            <td><?php print h($member->role); ?></td>
 
             <td>
-                <a href="member.php?id=<?php print $member->id; ?>">
+                <a href="member.php?id=<?php print (int) $member->id; ?>">
                     View
                 </a>
 
                 |
 
-                <a href="edit_member.php?id=<?php print $member->id; ?>">
+                <a href="edit_member.php?id=<?php print (int) $member->id; ?>">
                     Edit
                 </a>
 
                 |
 
-                <a href="delete_member.php?id=<?php print $member->id; ?>">
+                <a href="delete_member.php?id=<?php print (int) $member->id; ?>">
                     Delete
                 </a>
             </td>
