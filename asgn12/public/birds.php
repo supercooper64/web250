@@ -1,3 +1,4 @@
+php
 <?php
 
 declare(strict_types=1);
@@ -5,6 +6,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/private/initialize.php';
 
 $birds = Bird::find_all();
+$can_edit_birds = is_member();
 ?>
 <!doctype html>
 <html lang="en">
@@ -13,22 +15,11 @@ $birds = Bird::find_all();
   <title>Bird Directory</title>
 </head>
 <body>
-  <header>
-    <nav aria-label="Main navigation">
-      <a href="birds.php">Birds</a>
-      <?php if (is_logged_in()): ?>
-        | <span>Logged in as <?= h($_SESSION['username'] ?? 'Member') ?></span>
-        | <a href="logout.php">Logout</a>
-      <?php else: ?>
-        | <a href="register.php">Register</a>
-        | <a href="login.php">Login</a>
-      <?php endif; ?>
-    </nav>
-  </header>
+  <?php require __DIR__ . '/nav.php'; ?>
 
   <h1>Bird Directory</h1>
 
-  <?php if (is_logged_in()): ?>
+  <?php if ($can_edit_birds): ?>
     <p><a href="bird_new.php">Create Bird</a></p>
   <?php endif; ?>
 
@@ -54,7 +45,7 @@ $birds = Bird::find_all();
             <td><?= h($bird->seasonal_status) ?></td>
             <td>
               <a href="bird.php?id=<?= (int) $bird->id ?>">View Details</a>
-              <?php if (is_logged_in()): ?>
+              <?php if ($can_edit_birds): ?>
                 | <a href="bird_edit.php?id=<?= (int) $bird->id ?>">Update</a>
                 | <a href="bird_delete.php?id=<?= (int) $bird->id ?>">Delete</a>
               <?php endif; ?>
