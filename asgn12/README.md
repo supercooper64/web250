@@ -53,7 +53,7 @@ Can:
 
 - View bird directory
 - View bird details
-- Register
+- Register (`register.php`)
 - Login
 
 Cannot:
@@ -105,7 +105,7 @@ Can:
 
 ### Authentication
 
-- Member registration
+- Member registration (`register.php`)
 - Member login
 - Member logout
 - Session-based authentication
@@ -115,8 +115,8 @@ Can:
 ### Authorization
 
 - Visitor, Member, and Administrator roles
-- Protected pages using authentication checks
-- Administrator-only member management
+- Bird write pages (`bird_new.php`, `bird_edit.php`, `bird_delete.php`) guarded by `require_member()` before output or processing, verifying a current `Member` record with role `member` or `admin` and clearing stale sessions for deleted accounts
+- Administrator-only member management guarded by `require_admin()`
 
 ### Bird Management
 
@@ -127,43 +127,38 @@ Can:
 
 ### Member Administration
 
-- View all members
-- View member details
-- Create members
-- Edit members
-- Delete members
+- View all members (`admin/members.php`)
+- View member details (`admin/member.php`)
+- Create members (`admin/new_member.php`)
+- Edit members (`admin/edit_member.php`) while keeping existing password hashes unchanged
+- Delete members (`admin/delete_member.php`)
+- Server-side email validation (`filter_var()`) and strict role validation (`member` or `admin`) on Create and Update
+- Duplicate username and email rejection on Update while excluding the member record being edited
 - Self-delete protection
-- Self-demotion protection
+- Self-demotion protection preventing a signed-in administrator from changing their own role to `member`
 
 ### Security
 
 - PDO prepared statements
-- CSRF protection
+- Session-backed CSRF tokens (`csrf_field()` and `require_valid_csrf()` using `hash_equals()`) on administrator Create, Update, and Delete forms and `POST` handlers
+- HTML output escaping using `h()` on member names, usernames, email addresses, and roles
 - Environment variables using `vlucas/phpdotenv`
 
 ---
 
 ## Testing
 
-Verified:
+Replace each pending entry below with the exact behavior observed after running the checks locally and on the webhost:
 
-- Member registration
-- Member login
-- Member logout
-- Password hashing
-- Session authentication
-- Bird creation
-- Bird updates
-- Bird deletion
-- Member creation
-- Member updates
-- Member deletion
-- Visitor access restrictions
-- Member access restrictions
-- Administrator access restrictions
-- Personalized navigation
-- Self-delete prevention
-- Self-demotion prevention
+| Check | Local Result | Webhost Result |
+| --- | --- | --- |
+| Deleted member session blocked on `bird_new.php`, `bird_edit.php`, and `bird_delete.php` (`GET` and `POST`) | Pending retest | Pending retest |
+| Shared `public/nav.php` shown on public and admin pages, Register links to `register.php`, and first name appears beside Logout | Pending retest | Pending retest |
+| Server-side rejection of invalid email and role values outside `member`/`admin` on admin Create and Update | Pending retest | Pending retest |
+| Duplicate username/email rejected for other accounts on Update while allowing unchanged values for the edited member and preserving password hash | Pending retest | Pending retest |
+| Signed-in admin blocked from changing own role to `member` and blocked from self-deletion | Pending retest | Pending retest |
+| Missing or altered `csrf_token` rejected with HTTP `403` on admin Create, Update, and Delete `POST` requests | Pending retest | Pending retest |
+| HTML characters in member fields escaped with `h()` on `admin/members.php` and `admin/member.php` | Pending retest | Pending retest |
 
 ---
 
@@ -175,4 +170,4 @@ Hiding a navigation link only removes it from the user interface. A user can sti
 
 ### What does `from_row()` return, and how does the member list use it?
 
-The `from_row()` method converts a database row into a Member object. The member list uses these
+The `from_row()` method converts a database row into a `Member` object. The member list uses these objects to loop through each account and display properties such as `id`, `first_name`, `last_name`, `username`, `email`, and `role` (escaped with `h()`), along with links to view, edit, or delete each member.
